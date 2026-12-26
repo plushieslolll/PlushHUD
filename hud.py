@@ -21,6 +21,7 @@ root = tk.Tk()
 root.title("Plush HUD")
 root.configure(bg=BG)
 root.overrideredirect(True)
+root.bind("<Escape>", lambda event: toggle() if 1 in registered else None)
 root.attributes("-topmost", True)
 root.geometry("+40+50")
 root.tk_setPalette(background=BG, foreground=INK)
@@ -44,8 +45,8 @@ def button(parent, text, fn, accent=False):
 
 
 def move(event):
-    x = max(0, min(root.winfo_screenwidth()-120, event.x_root-offset[0]))
-    y = max(0, min(root.winfo_screenheight()-48, event.y_root-offset[1]))
+    x = max(0, min(root.winfo_screenwidth()-root.winfo_width(), event.x_root-offset[0]))
+    y = max(0, min(root.winfo_screenheight()-root.winfo_height(), event.y_root-offset[1]))
     root.geometry(f"+{x}+{y}")
 
 
@@ -53,6 +54,7 @@ def toggle():
     if root.state() == "withdrawn":
         root.deiconify()
         root.lift()
+        root.focus_force()
         refresh()
     else:
         root.withdraw()
